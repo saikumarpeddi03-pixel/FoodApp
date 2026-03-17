@@ -1,0 +1,64 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: api-service
+
+  cloud:
+    gateway:
+      default-filters:
+        - JwtAuthentication
+
+      routes:
+
+        - id: treat-service
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/treat/**,/treat/v3/api-docs
+
+        - id: restaurant-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/restaurants/**,/restaurant/v3/api-docs
+
+        - id: cart-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/cart/**,/cart/v3/api-docs
+
+        - id: order-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/orders/**,/order/v3/api-docs
+
+        - id: payment-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/payment/**,/payment/v3/api-docs
+
+        - id: notification-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/notification/**,/notification/v3/api-docs
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Treat Service
+        url: /treat/v3/api-docs
+
+      - name: Cart Service
+        url: /cart/v3/api-docs
+
+      - name: Order Service
+        url: /order/v3/api-docs
+
+      - name: Restaurant Service
+        url: /restaurant/v3/api-docs
+
+      - name: Payment Service
+        url: /payment/v3/api-docs
+
+      - name: Notification Service
+        url: /notification/v3/api-docs
